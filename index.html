@@ -10,76 +10,324 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script>
+    /* Paleta terrosa andina: cacao, canela, arcilla, ocre, cochinilla, oro Inti y laguna */
     tailwind.config = {
-      theme: { extend: {
-        fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Outfit', 'sans-serif'] },
-        colors: {
-          quechua: { 50:'#fef3f2',100:'#fee4e2',200:'#fecdca',500:'#f04438',600:'#d92d20',700:'#b42318',800:'#912018',900:'#771d1d' },
-          amberAndes: { 500:'#f59e0b', 600:'#d97706' }
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif']
+          },
+          colors: {
+            pergamino: '#F7F1E7',
+            piedra: '#FFFBF4',
+            bordeTierra: '#D7C4AA',
+            cacao: {
+              700: '#5C3A21',
+              800: '#3E2514',
+              900: '#2A180D',
+              950: '#1A0E07'
+            },
+            canela: {
+              50: '#FDF7F0',
+              100: '#F9EBD9',
+              500: '#B4652E',
+              600: '#9A5121',
+              700: '#7C3E16'
+            },
+            arcilla: {
+              50: '#FDF4F0',
+              100: '#FAE6DC',
+              600: '#A84A28',
+              700: '#87381C'
+            },
+            quechua: {
+              50: '#FEF3F2',
+              100: '#FEE2E0',
+              200: '#FDC6C2',
+              500: '#D93829',
+              600: '#B82519',
+              700: '#931B12',
+              800: '#771710',
+              900: '#611610'
+            },
+            amberAndes: {
+              300: '#FCD34D',
+              400: '#F59E0B',
+              500: '#D97706',
+              600: '#B45309'
+            },
+            laguna: {
+              50: '#F0FDFA',
+              100: '#CCFBF1',
+              600: '#0F8A7E',
+              700: '#0B6B62'
+            },
+            pacha: {
+              50: '#F0FDF4',
+              600: '#2E6F40',
+              700: '#225430'
+            }
+          }
         }
-      } }
+      }
     }
   </script>
   <style>
-    body { font-family: 'Inter', sans-serif; }
-    .font-display { font-family: 'Outfit', sans-serif; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F7F1E7;
+      background-image:
+        radial-gradient(rgba(154, 81, 33, 0.065) 1px, transparent 1px),
+        radial-gradient(rgba(62, 37, 20, 0.05) 1px, #F7F1E7 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: #2A180D;
+    }
+    .font-display {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* Scrollbar en tonos cacao y pergamino */
     ::-webkit-scrollbar { width: 8px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #f1f5f9; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
-    .shake { animation: shake .35s; }
-    .over { outline: 3px dashed #f59e0b; outline-offset: 2px; }
+    ::-webkit-scrollbar-track { background: #EFE5D6; }
+    ::-webkit-scrollbar-thumb { background: #BFA688; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #9A5121; }
+
+    /* Fondo textil aguayo/q'inqu en secciones oscuras cacao */
+    .andes-weave-bg {
+      background-color: #24140A;
+      background-image:
+        linear-gradient(135deg, rgba(217, 119, 6, 0.09) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(184, 37, 25, 0.09) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(154, 81, 33, 0.08) 25%, transparent 25%),
+        linear-gradient(315deg, rgba(15, 138, 126, 0.06) 25%, #24140A 25%);
+      background-position: 24px 0, 24px 0, 0 0, 0 0;
+      background-size: 48px 48px;
+      background-repeat: repeat;
+    }
+
+    /* Marco ornamental andino reutilizable en todas las tarjetas */
+    .andes-card-frame {
+      position: relative;
+      background-color: #FFFBF4;
+      border: 1.5px solid #C8AE8E;
+      box-shadow:
+        inset 0 0 0 4px #FFFBF4,
+        inset 0 0 0 5.5px rgba(154, 81, 33, 0.28),
+        0 6px 18px -8px rgba(42, 24, 13, 0.16);
+    }
+    .andes-card-frame::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 0.85rem;
+      pointer-events: none;
+      background:
+        linear-gradient(to right, #B82519 10px, transparent 10px) top left / 10px 2.5px no-repeat,
+        linear-gradient(to bottom, #B82519 10px, transparent 10px) top left / 2.5px 10px no-repeat,
+        linear-gradient(to left, #D97706 10px, transparent 10px) top right / 10px 2.5px no-repeat,
+        linear-gradient(to bottom, #D97706 10px, transparent 10px) top right / 2.5px 10px no-repeat,
+        linear-gradient(to right, #0F8A7E 10px, transparent 10px) bottom left / 10px 2.5px no-repeat,
+        linear-gradient(to top, #0F8A7E 10px, transparent 10px) bottom left / 2.5px 10px no-repeat,
+        linear-gradient(to left, #9A5121 10px, transparent 10px) bottom right / 10px 2.5px no-repeat,
+        linear-gradient(to top, #9A5121 10px, transparent 10px) bottom right / 2.5px 10px no-repeat;
+      opacity: 0.78;
+      transition: opacity 0.22s ease;
+    }
+    .andes-card-frame:hover::before {
+      opacity: 1;
+    }
+
+    /* Marco oscuro tipo aguayo enmarcado para paneles oscuros */
+    .andes-dark-frame {
+      position: relative;
+      border: 2px solid rgba(217, 119, 6, 0.45);
+      box-shadow:
+        inset 0 0 0 4px rgba(36, 20, 10, 0.9),
+        inset 0 0 0 5.5px rgba(252, 211, 77, 0.25),
+        0 14px 28px -12px rgba(26, 14, 7, 0.45);
+    }
+
+    /* Animación de error en emparejamiento */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .shake { animation: shake 0.35s ease-in-out; }
+
+    /* Estado de zona receptora al arrastrar */
+    .over {
+      outline: 3px dashed #B45309;
+      outline-offset: 2px;
+      background-color: #FDF1DC !important;
+    }
+
+    /* Micro-animación suave para tarjetas */
+    .vocab-card {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .vocab-card:hover {
+      transform: translateY(-3px);
+      border-color: #9A5121;
+      box-shadow:
+        inset 0 0 0 4px #FFFBF4,
+        inset 0 0 0 5.5px rgba(217, 119, 6, 0.45),
+        0 14px 24px -10px rgba(62, 37, 20, 0.22);
+    }
+
+    /* Rotación suave para detalle de chakana decorativa */
+    .chakana-float {
+      transition: transform 0.45s ease, opacity 0.3s ease;
+    }
+    .group:hover .chakana-float {
+      transform: rotate(90deg) scale(1.06);
+    }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+<body class="bg-pergamino text-cacao-900 min-h-screen flex flex-col antialiased selection:bg-amberAndes-400/30 selection:text-cacao-950">
 
-  <header class="bg-white/90 border-b border-slate-200 sticky top-0 z-30 shadow-sm backdrop-blur-md">
+  <!-- Cabecera superior con identidad andina en tonos cacao y canela -->
+  <header class="bg-piedra/95 border-b border-bordeTierra sticky top-0 z-30 shadow-sm backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-quechua-600 to-amberAndes-500 flex items-center justify-center text-white shadow-md shadow-quechua-600/20">
-          <i class="fa-solid fa-book-bookmark text-lg"></i>
+      <div class="flex items-center space-x-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cacao-900 via-quechua-600 to-amberAndes-500 flex items-center justify-center text-white shadow-md shadow-cacao-900/20 chakana-float">
+          <!-- Chakana escalonada minimalista -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M9 2h6v4h4v6h-4v4h4v6h-6v-4H9v4H3v-6h4v-4H3V6h6V2zm2 6H9v2H7v4h2v2h2v2h2v-2h2v-2h2v-4h-2v-2h-2V8h-2z"/>
+          </svg>
         </div>
         <div>
-          <h1 class="font-display font-bold text-xl tracking-tight text-slate-900 leading-none">SimiTaqa</h1>
-          <p class="text-xs text-slate-500 font-medium mt-0.5">Quechua Cusco-Collao</p>
+          <h1 class="font-display font-bold text-xl tracking-tight text-cacao-950 leading-none flex items-center gap-1.5">
+            <span>SimiTaqa</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-canela-100 text-canela-700 border border-bordeTierra">Runasimi</span>
+          </h1>
+          <p class="text-xs text-cacao-700/80 font-medium mt-0.5">Glosario Quechua Cusco-Collao</p>
         </div>
       </div>
-      <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-quechua-50 text-quechua-700 border border-quechua-100">
-        <i class="fa-solid fa-circle text-[8px] mr-1.5 text-quechua-500 animate-pulse"></i> Unidades I, II y III
-      </span>
+
+      <div class="flex items-center space-x-2 sm:space-x-3">
+        <!-- Pequeño emblema geométrico de rombos andinos -->
+        <svg class="hidden md:block w-14 h-5 text-canela-600/75" viewBox="0 0 70 24" fill="currentColor" aria-hidden="true">
+          <polygon points="10,2 18,12 10,22 2,12" opacity="0.45"/>
+          <polygon points="28,2 36,12 28,22 20,12" class="text-quechua-600" opacity="0.75"/>
+          <polygon points="46,2 54,12 46,22 38,12" class="text-amberAndes-500" opacity="0.85"/>
+          <polygon points="62,5 68,12 62,19 56,12" class="text-laguna-600" opacity="0.75"/>
+        </svg>
+        <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-canela-50 text-quechua-700 border border-bordeTierra">
+          <i class="fa-solid fa-circle text-[8px] mr-1.5 text-quechua-600 animate-pulse"></i> Unidades I, II y III
+        </span>
+      </div>
     </div>
   </header>
 
-  <section class="bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-white pt-10 pb-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-    <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#f04438_1px,transparent_1px)] [background-size:16px_16px]"></div>
-    <div class="max-w-3xl mx-auto text-center relative z-10">
+  <!-- Hero cacao profundo con Apus escalonados, Sol Inti, chakanas y rombos de aguayo -->
+  <section class="andes-weave-bg text-white pt-10 pb-14 px-4 sm:px-6 lg:px-8 relative overflow-hidden border-b border-amberAndes-500/30">
+    <!-- Sol Inti radiante sutil en esquina superior derecha -->
+    <svg class="w-44 h-44 sm:w-56 sm:h-56 text-amberAndes-400/20 absolute -top-8 -right-8 pointer-events-none select-none" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <circle cx="110" cy="90" r="34" fill="currentColor"/>
+      <g stroke="currentColor" stroke-width="3" stroke-linecap="round">
+        <line x1="110" y1="22" x2="110" y2="44"/>
+        <line x1="110" y1="136" x2="110" y2="158"/>
+        <line x1="42" y1="90" x2="64" y2="90"/>
+        <line x1="156" y1="90" x2="178" y2="90"/>
+        <line x1="62" y1="42" x2="78" y2="58"/>
+        <line x1="142" y1="122" x2="158" y2="138"/>
+        <line x1="158" y1="42" x2="142" y2="58"/>
+        <line x1="78" y1="122" x2="62" y2="138"/>
+      </g>
+      <polygon points="110,36 164,90 110,144 56,90" stroke="currentColor" stroke-width="1.5" fill="none"/>
+      <circle cx="110" cy="90" r="46" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6"/>
+    </svg>
+
+    <!-- Chakana decorativa izquierda en baja opacidad -->
+    <svg class="hidden md:block w-36 h-36 text-amberAndes-400/15 absolute bottom-12 left-6 pointer-events-none select-none" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true">
+      <path d="M45 10h30v20h20v30H75v20h20v30H65V90H55v20H25V80h20V60H25V30h20V10zm8 16v12H41v12H29v12h12v12h12v12h14V82h12V70h12V58H79V46H67V34H53v-8z"/>
+    </svg>
+
+    <!-- Rombos concéntricos de aguayo en lado derecho medio -->
+    <svg class="hidden lg:block w-28 h-28 text-quechua-500/20 absolute top-1/2 -translate-y-1/2 right-12 pointer-events-none select-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" aria-hidden="true">
+      <polygon points="50,6 94,50 50,94 6,50" stroke-width="2"/>
+      <polygon points="50,20 80,50 50,80 20,50" stroke-width="1.5"/>
+      <polygon points="50,34 66,50 50,66 34,50" stroke-width="1.5" fill="currentColor" fill-opacity="0.25"/>
+    </svg>
+
+    <!-- Silueta escalonada de Apus / montañas andinas en la base del hero -->
+    <svg class="w-full h-12 sm:h-16 text-pergamino absolute bottom-0 left-0 right-0 pointer-events-none select-none" viewBox="0 0 1440 80" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+      <!-- Capa trasera de cumbres -->
+      <path opacity="0.28" d="M0,80 L0,46 L140,46 L140,30 L260,30 L260,18 L390,18 L390,36 L540,36 L540,22 L690,22 L690,42 L850,42 L850,24 L1020,24 L1020,38 L1190,38 L1190,26 L1330,26 L1330,44 L1440,44 L1440,80 Z"/>
+      <!-- Franja escalonada frontal que conecta con el pergamino -->
+      <path d="M0,80 L0,56 L110,56 L110,44 L220,44 L220,58 L360,58 L360,40 L480,40 L480,54 L630,54 L630,36 L770,36 L770,54 L930,54 L930,38 L1080,38 L1080,52 L1240,52 L1240,42 L1360,42 L1360,54 L1440,54 L1440,80 Z"/>
+    </svg>
+
+    <div class="max-w-3xl mx-auto text-center relative z-10 pb-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cacao-900/80 border border-amberAndes-400/35 text-amber-300 text-xs font-medium mb-4 backdrop-blur-sm">
+        <svg class="w-3.5 h-3.5 text-amberAndes-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M9 2h6v4h4v6h-4v4h4v6h-6v-4H9v4H3v-6h4v-4H3V6h6V2z"/>
+        </svg>
+        <span>Tradición oral y gramática andina</span>
+      </div>
+
       <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight mb-4">
-        Glosario de Vocabulario <span class="bg-clip-text text-transparent bg-gradient-to-r from-amber-400 to-quechua-500">Quechua</span>
+        Glosario de Vocabulario <span class="bg-clip-text text-transparent bg-gradient-to-r from-amber-300 via-amberAndes-400 to-quechua-500">Quechua</span>
       </h2>
-      <p class="text-slate-300 text-base sm:text-lg mb-6 max-w-2xl mx-auto font-light">
+      <p class="text-amber-50/90 text-base sm:text-lg mb-6 max-w-2xl mx-auto font-light">
         Vocabulario, juegos y conjugación en la variante Cusco-Collao, con pronunciación aproximada y notas de uso.
       </p>
+
+      <!-- Buscador principal -->
       <div id="searchWrap" class="relative max-w-2xl mx-auto">
-        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400"><i class="fa-solid fa-magnifying-glass text-lg"></i></div>
-        <input type="text" id="searchInput" placeholder="Buscar en español, quechua o pronunciación..." class="w-full pl-11 pr-10 py-4 rounded-2xl bg-white/95 text-slate-900 placeholder-slate-400 font-medium focus:outline-none focus:ring-4 focus:ring-quechua-500/30 shadow-2xl text-base sm:text-lg transition-all"/>
-        <button id="clearSearch" class="hidden absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-600" title="Limpiar búsqueda"><i class="fa-solid fa-xmark text-lg"></i></button>
+        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-canela-600"><i class="fa-solid fa-magnifying-glass text-lg"></i></div>
+        <input type="text" id="searchInput" placeholder="Buscar en español, quechua o pronunciación..." class="w-full pl-11 pr-10 py-4 rounded-2xl bg-piedra text-cacao-950 placeholder-cacao-700/50 font-medium focus:outline-none focus:ring-4 focus:ring-amberAndes-400/40 shadow-2xl border-2 border-bordeTierra text-base sm:text-lg transition-all"/>
+        <button id="clearSearch" class="hidden absolute inset-y-0 right-0 pr-4 flex items-center text-cacao-700/60 hover:text-quechua-600 transition-colors" title="Limpiar búsqueda"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
-      <div class="mt-6 flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-slate-400">
-        <span class="flex items-center"><i class="fa-solid fa-font text-amber-400 mr-2"></i> <strong id="totalTermsCount" class="text-white mr-1">0</strong> Términos</span>
-        <span class="flex items-center"><i class="fa-solid fa-layer-group text-quechua-500 mr-2"></i> <strong id="catCount" class="text-white mr-1">0</strong> Categorías</span>
-        <span class="flex items-center"><i class="fa-solid fa-volume-high text-emerald-400 mr-2"></i> Audio disponible</span>
+
+      <!-- Métricas del glosario -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-amber-100/85">
+        <span class="flex items-center bg-cacao-900/75 px-3.5 py-1.5 rounded-full border border-amberAndes-400/25">
+          <i class="fa-solid fa-font text-amber-300 mr-2"></i> <strong id="totalTermsCount" class="text-white mr-1">0</strong> Términos
+        </span>
+        <span class="flex items-center bg-cacao-900/75 px-3.5 py-1.5 rounded-full border border-amberAndes-400/25">
+          <i class="fa-solid fa-layer-group text-quechua-500 mr-2"></i> <strong id="catCount" class="text-white mr-1">0</strong> Categorías
+        </span>
+        <span class="flex items-center bg-cacao-900/75 px-3.5 py-1.5 rounded-full border border-amberAndes-400/25">
+          <i class="fa-solid fa-volume-high text-laguna-100 mr-2"></i> Audio disponible
+        </span>
       </div>
     </div>
   </section>
 
-  <!-- Pestañas -->
-  <nav class="bg-white border-b border-slate-200 sticky top-16 z-20">
+  <!-- Pestañas y cenefa geométrica de aguayo / q'inqu -->
+  <nav class="bg-piedra/95 border-b border-bordeTierra sticky top-16 z-20 backdrop-blur-sm">
     <div id="tabBar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-1 overflow-x-auto py-2"></div>
+    <!-- Cenefa geométrica escalonada tipo tocapu / q'inqu / rombos andinos -->
+    <div class="w-full h-3 overflow-hidden border-t border-bordeTierra/80 bg-canela-50" aria-hidden="true">
+      <svg class="w-full h-full block" viewBox="0 0 288 14" preserveAspectRatio="none">
+        <defs>
+          <pattern id="cenefaAndina" width="72" height="14" patternUnits="userSpaceOnUse">
+            <!-- Rombo central oro Inti con núcleo cacao -->
+            <polygon points="14,1 26,7 14,13 2,7" fill="#B45309" opacity="0.85"/>
+            <polygon points="14,4 20,7 14,10 8,7" fill="#FFFBF4"/>
+            <polygon points="14,5.5 17,7 14,8.5 11,7" fill="#B82519"/>
+            <!-- Motivo escalonado q'inqu (andenes) en grana, canela y laguna -->
+            <rect x="28" y="0" width="8" height="4.6" fill="#B82519" opacity="0.85"/>
+            <rect x="33" y="4.7" width="8" height="4.6" fill="#9A5121" opacity="0.85"/>
+            <rect x="38" y="9.4" width="8" height="4.6" fill="#0F8A7E" opacity="0.82"/>
+            <!-- Diamante y rayas textiles pacha -->
+            <polygon points="54,2 60,7 54,12 48,7" fill="#2E6F40" opacity="0.8"/>
+            <rect x="64" y="2" width="2.5" height="10" fill="#3E2514" opacity="0.45"/>
+            <rect x="68.5" y="2" width="2.5" height="10" fill="#D97706" opacity="0.7"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#cenefaAndina)"/>
+      </svg>
+    </div>
   </nav>
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
 
-    <div id="toast" class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3 translate-y-20 opacity-0 transition-all duration-300 pointer-events-none border border-slate-700">
+    <div id="toast" class="fixed bottom-5 right-5 z-50 bg-cacao-950 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3 translate-y-20 opacity-0 transition-all duration-300 pointer-events-none border-2 border-amberAndes-400/50">
       <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
       <span id="toastMessage" class="text-sm font-medium">Copiado</span>
     </div>
@@ -88,59 +336,92 @@
     <section id="tab-glosario">
       <div class="flex items-center space-x-2 overflow-x-auto pb-4 mb-4" id="categoryFilters"></div>
       <div id="vocabularyGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-      <div id="emptyState" class="hidden text-center py-16 px-4">
-        <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-400"><i class="fa-solid fa-ghost text-2xl"></i></div>
-        <h3 class="font-display font-semibold text-lg text-slate-800">No se encontraron términos</h3>
-        <p class="text-slate-500 text-sm max-w-sm mx-auto mt-1">Prueba con otra palabra o elige otra categoría.</p>
-        <button id="resetBtn" class="mt-4 px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-medium rounded-xl transition-colors">Restablecer búsqueda</button>
+      <div id="emptyState" class="hidden text-center py-16 px-4 andes-card-frame rounded-2xl">
+        <div class="w-16 h-16 bg-canela-100 border border-bordeTierra rounded-full flex items-center justify-center mx-auto mb-4 text-canela-700"><i class="fa-solid fa-compass text-2xl"></i></div>
+        <h3 class="font-display font-semibold text-lg text-cacao-950">No se encontraron términos</h3>
+        <p class="text-cacao-700/75 text-sm max-w-sm mx-auto mt-1">Prueba con otra palabra o elige otra categoría.</p>
+        <button id="resetBtn" class="mt-4 px-4 py-2 bg-cacao-900 hover:bg-cacao-800 text-amber-200 text-sm font-medium rounded-xl transition-colors">Restablecer búsqueda</button>
       </div>
     </section>
 
     <!-- 2. CUERPO HUMANO -->
     <section id="tab-cuerpo" class="hidden">
-      <div class="flex flex-wrap items-end justify-between gap-4 mb-4">
-        <div>
-          <h3 class="font-display font-bold text-2xl text-slate-900">Cuerpo humano: empareja las palabras</h3>
-          <p class="text-sm text-slate-500 mt-1">Arrastra cada etiqueta quechua a su significado en español. En el móvil, toca una etiqueta y luego la tarjeta.</p>
+      <div class="andes-card-frame rounded-2xl p-5 sm:p-6 mb-5">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-4">
+          <div>
+            <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-canela-700 mb-1">
+              <svg class="w-3.5 h-3.5 text-quechua-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="12,2 22,12 12,22 2,12"/>
+              </svg>
+              <span>Juego interactivo · Runa kurku</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-cacao-950">Cuerpo humano: empareja las palabras</h3>
+            <p class="text-sm text-cacao-700/80 mt-1">Arrastra cada etiqueta quechua a su significado en español. En el móvil, toca una etiqueta y luego la tarjeta.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-sm text-cacao-800 bg-pergamino px-3.5 py-2 rounded-xl border border-bordeTierra font-medium">
+              <strong id="bodyScore" class="text-pacha-600">0</strong>/<span id="bodyTotal">0</span> aciertos · <strong id="bodyErrors" class="text-quechua-600">0</strong> errores
+            </div>
+            <button id="bodyReset" class="px-3.5 py-2 bg-cacao-900 hover:bg-cacao-800 text-amber-200 text-sm font-medium rounded-xl transition-colors shadow-sm"><i class="fa-solid fa-rotate-right mr-1"></i> Reiniciar</button>
+          </div>
         </div>
-        <div class="flex items-center gap-3">
-          <div class="text-sm text-slate-600"><strong id="bodyScore" class="text-emerald-600">0</strong>/<span id="bodyTotal">0</span> aciertos · <strong id="bodyErrors" class="text-quechua-600">0</strong> errores</div>
-          <button id="bodyReset" class="px-3 py-2 bg-slate-900 hover:bg-slate-700 text-white text-sm font-medium rounded-xl"><i class="fa-solid fa-rotate-right mr-1"></i> Reiniciar</button>
+        <div class="w-full h-2.5 bg-canela-100 rounded-full overflow-hidden border border-bordeTierra/60">
+          <div id="bodyBar" class="h-full bg-gradient-to-r from-canela-600 via-amberAndes-500 to-pacha-600 transition-all duration-300" style="width:0%"></div>
         </div>
       </div>
-      <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-5"><div id="bodyBar" class="h-full bg-gradient-to-r from-amberAndes-500 to-emerald-500 transition-all duration-300" style="width:0%"></div></div>
-      <div id="bodyDone" class="hidden mb-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium"></div>
-      <div id="bodyChips" class="flex flex-wrap gap-2 p-4 bg-white rounded-2xl border border-slate-200 mb-5 min-h-[64px]"></div>
+
+      <div id="bodyDone" class="hidden mb-5 p-4 rounded-2xl andes-card-frame bg-pacha-50 text-pacha-700 text-sm font-medium"></div>
+      <div id="bodyChips" class="flex flex-wrap gap-2.5 p-4 andes-card-frame rounded-2xl mb-5 min-h-[68px]"></div>
       <div id="bodyCards" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4"></div>
     </section>
 
     <!-- 3. CONSTRUCTOR -->
     <section id="tab-constructor" class="hidden">
-      <h3 class="font-display font-bold text-2xl text-slate-900">Constructor de palabras</h3>
-      <p class="text-sm text-slate-500 mt-1 mb-5">Elige un verbo raíz y activa los sufijos. El orden de la palabra es: raíz + causativo + progresivo + tiempo + persona + modalidad.</p>
+      <div class="mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-canela-700 mb-1">
+            <svg class="w-3.5 h-3.5 text-amberAndes-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M9 2h6v4h4v6h-4v4h4v6h-6v-4H9v4H3v-6h4v-4H3V6h6V2z"/>
+            </svg>
+            <span>Morfología aglutinante</span>
+          </div>
+          <h3 class="font-display font-bold text-2xl text-cacao-950">Constructor de palabras</h3>
+          <p class="text-sm text-cacao-700/80 mt-1">Elige un verbo raíz y activa los sufijos. El orden de la palabra es: raíz + causativo + progresivo + tiempo + persona + modalidad.</p>
+        </div>
+      </div>
+
       <div class="grid lg:grid-cols-3 gap-5">
-        <div class="lg:col-span-1 bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-          <div><label class="text-xs font-semibold text-slate-600">Verbo raíz</label><div id="bVerbs" class="flex flex-wrap gap-2 mt-2"></div></div>
-          <div><label class="text-xs font-semibold text-slate-600">Tiempo</label><div id="bTense" class="flex flex-wrap gap-2 mt-2"></div></div>
-          <div><label class="text-xs font-semibold text-slate-600">Persona y número</label><div id="bPerson" class="flex flex-wrap gap-2 mt-2"></div></div>
-          <div><label class="text-xs font-semibold text-slate-600">Sufijos opcionales</label>
+        <div class="lg:col-span-1 andes-card-frame rounded-2xl p-5 space-y-4">
+          <div><label class="text-xs font-bold uppercase tracking-wider text-cacao-900">Verbo raíz</label><div id="bVerbs" class="flex flex-wrap gap-2 mt-2"></div></div>
+          <div><label class="text-xs font-bold uppercase tracking-wider text-cacao-900">Tiempo</label><div id="bTense" class="flex flex-wrap gap-2 mt-2"></div></div>
+          <div><label class="text-xs font-bold uppercase tracking-wider text-cacao-900">Persona y número</label><div id="bPerson" class="flex flex-wrap gap-2 mt-2"></div></div>
+          <div><label class="text-xs font-bold uppercase tracking-wider text-cacao-900">Sufijos opcionales</label>
             <div class="flex flex-wrap gap-2 mt-2">
               <button data-toggle="chi" class="opt px-3 py-1.5 rounded-lg text-sm border">-chi (causativo)</button>
               <button data-toggle="chka" class="opt px-3 py-1.5 rounded-lg text-sm border">-chka (progresivo)</button>
             </div>
           </div>
-          <div><label class="text-xs font-semibold text-slate-600">Modalidad</label><div id="bMod" class="flex flex-wrap gap-2 mt-2"></div></div>
+          <div><label class="text-xs font-bold uppercase tracking-wider text-cacao-900">Modalidad</label><div id="bMod" class="flex flex-wrap gap-2 mt-2"></div></div>
         </div>
-        <div class="lg:col-span-2 bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-6 sm:p-8 text-white flex flex-col justify-center">
-          <p class="text-xs text-slate-400 mb-2">Palabra resultante</p>
-          <div id="bWord" class="font-display font-extrabold text-4xl sm:text-6xl break-words leading-tight"></div>
-          <div id="bParts" class="flex flex-wrap gap-2 mt-5"></div>
-          <p id="bEs" class="mt-6 text-xl sm:text-2xl font-semibold text-amber-300"></p>
-          <p id="bNote" class="text-sm text-slate-400 mt-1"></p>
-          <p class="mt-4 font-mono text-sm text-slate-300"><i class="fa-solid fa-microphone mr-2 text-slate-500"></i><span id="bPron"></span></p>
-          <div class="flex gap-2 mt-5">
-            <button id="bSpeak" class="px-4 py-2 bg-quechua-600 hover:bg-quechua-700 rounded-xl text-sm font-medium"><i class="fa-solid fa-volume-high mr-2"></i>Escuchar</button>
-            <button id="bCopy" class="px-4 py-2 bg-white/10 hover:bg-white/20 rounded-xl text-sm font-medium"><i class="fa-regular fa-copy mr-2"></i>Copiar</button>
+
+        <div class="lg:col-span-2 andes-weave-bg andes-dark-frame rounded-2xl p-6 sm:p-8 text-white flex flex-col justify-center relative overflow-hidden">
+          <!-- Chakana y rombos geométricos en esquina superior derecha -->
+          <svg class="w-28 h-28 text-amberAndes-400/20 absolute top-3 right-3 pointer-events-none select-none" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+            <path d="M38 8h24v16h16v24H62v16h16v24H54V76H46v16H22V68h16V52H22V28h16V8z" fill="none" stroke="currentColor" stroke-width="2"/>
+            <polygon points="50,30 70,50 50,70 30,50" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+
+          <p class="text-xs uppercase tracking-wider text-amber-300 font-semibold mb-2 relative z-10">Palabra resultante</p>
+          <div id="bWord" class="font-display font-extrabold text-4xl sm:text-6xl break-words leading-tight relative z-10"></div>
+          <div id="bParts" class="flex flex-wrap gap-2 mt-5 relative z-10"></div>
+          <p id="bEs" class="mt-6 text-xl sm:text-2xl font-semibold text-amber-300 relative z-10"></p>
+          <p id="bNote" class="text-sm text-amber-100/80 mt-1 relative z-10"></p>
+          <p class="mt-4 font-mono text-sm text-amber-50 bg-cacao-950/65 border border-amberAndes-400/25 px-3 py-1.5 rounded-lg w-fit relative z-10">
+            <i class="fa-solid fa-microphone mr-2 text-amber-400"></i><span id="bPron"></span>
+          </p>
+          <div class="flex flex-wrap gap-2 mt-5 relative z-10">
+            <button id="bSpeak" class="px-4 py-2 bg-quechua-600 hover:bg-quechua-700 rounded-xl text-sm font-medium transition-colors shadow"><i class="fa-solid fa-volume-high mr-2"></i>Escuchar</button>
+            <button id="bCopy" class="px-4 py-2 bg-white/10 hover:bg-white/20 border border-amberAndes-400/25 rounded-xl text-sm font-medium transition-colors"><i class="fa-regular fa-copy mr-2"></i>Copiar</button>
           </div>
         </div>
       </div>
@@ -148,19 +429,80 @@
 
     <!-- 4. CONJUGACIÓN -->
     <section id="tab-conjugacion" class="hidden">
-      <h3 class="font-display font-bold text-2xl text-slate-900">Conjugación dinámica</h3>
-      <p class="text-sm text-slate-500 mt-1 mb-5">Selecciona un verbo y un tiempo para ver las siete personas.</p>
-      <div class="flex flex-wrap gap-2 mb-3" id="cVerbs"></div>
-      <div class="flex flex-wrap gap-2 mb-5" id="cTense"></div>
-      <div id="cTitle" class="font-display font-bold text-xl text-slate-900 mb-3"></div>
+      <div class="andes-card-frame rounded-2xl p-5 sm:p-6 mb-5">
+        <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-quechua-600 mb-1">
+          <svg class="w-3.5 h-3.5 text-canela-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="12,2 22,12 12,22 2,12"/>
+          </svg>
+          <span>Paradigma verbal</span>
+        </div>
+        <h3 class="font-display font-bold text-2xl text-cacao-950">Conjugación dinámica</h3>
+        <p class="text-sm text-cacao-700/80 mt-1 mb-4">Selecciona un verbo y un tiempo para ver las siete personas.</p>
+        <div class="flex flex-wrap gap-2 mb-3" id="cVerbs"></div>
+        <div class="flex flex-wrap gap-2" id="cTense"></div>
+      </div>
+
+      <div id="cTitle" class="font-display font-bold text-xl text-cacao-950 mb-3"></div>
       <div id="cRows" class="grid gap-3 md:grid-cols-2"></div>
     </section>
+
+    <!-- Separador geométrico de andenes / chakana -->
+    <div class="my-10 flex items-center justify-center gap-4" aria-hidden="true">
+      <div class="h-px flex-1 bg-gradient-to-r from-transparent via-bordeTierra to-canela-600/50"></div>
+      <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-piedra border border-bordeTierra text-canela-700">
+        <span class="w-2 h-2 rotate-45 bg-quechua-600 inline-block"></span>
+        <svg class="w-4 h-4 text-amberAndes-600" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M9 2h6v4h4v6h-4v4h4v6h-6v-4H9v4H3v-6h4v-4H3V6h6V2z"/>
+        </svg>
+        <span class="w-2 h-2 rotate-45 bg-laguna-600 inline-block"></span>
+      </div>
+      <div class="h-px flex-1 bg-gradient-to-l from-transparent via-bordeTierra to-canela-600/50"></div>
+    </div>
+
+    <!-- Banner de principios éticos andinos con marco ornamental -->
+    <aside class="andes-card-frame rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 relative z-10">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-12 h-12 rounded-xl bg-cacao-900 border border-amberAndes-400/50 text-amber-300 flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M9 2h6v4h4v6h-4v4h4v6h-6v-4H9v4H3v-6h4v-4H3V6h6V2z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-quechua-600">Yachay · Principios éticos andinos</p>
+            <p class="font-display font-bold text-lg sm:text-xl text-cacao-950 mt-0.5">
+              “Ama suwa, ama llulla, ama qhilla”
+            </p>
+            <p class="text-xs sm:text-sm text-cacao-800/80 mt-0.5">
+              No seas ladrón, no seas mentiroso, no seas ocioso — guía cotidiana de convivencia en comunidad.
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          data-act="speak"
+          data-q="Ama suwa, ama llulla, ama qhilla"
+          class="self-start md:self-center px-3.5 py-2 rounded-xl bg-canela-100/80 hover:bg-amber-200/70 text-cacao-950 border border-bordeTierra text-xs font-semibold transition-colors shrink-0"
+          title="Escuchar principios andinos"
+        >
+          <i class="fa-solid fa-volume-high mr-1.5 text-quechua-600"></i> Escuchar lema
+        </button>
+      </div>
+    </aside>
   </main>
 
-  <footer class="bg-white border-t border-slate-200 py-8 px-4 sm:px-6 lg:px-8 mt-12">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-      <div class="flex items-center space-x-2"><i class="fa-solid fa-heart text-quechua-500 text-xs"></i><p class="text-xs text-slate-500">Glosario de Quechua Cusco-Collao • Recursos de aprendizaje libre</p></div>
-      <p class="text-xs text-slate-400">La pronunciación es aproximada (lectura en español). Contrasta la ortografía con tu sílabo.</p>
+  <!-- Pie de página con franja textil superior -->
+  <footer class="bg-piedra border-t border-bordeTierra mt-8 relative overflow-hidden">
+    <div class="w-full h-2 bg-gradient-to-r from-cacao-900 via-quechua-600 via-amberAndes-500 via-laguna-600 to-cacao-900 opacity-85"></div>
+    <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex items-center space-x-2.5">
+        <span class="w-2.5 h-2.5 rounded-sm rotate-45 bg-quechua-600 inline-block"></span>
+        <span class="w-2.5 h-2.5 rounded-sm rotate-45 bg-amberAndes-600 inline-block"></span>
+        <span class="w-2.5 h-2.5 rounded-sm rotate-45 bg-canela-700 inline-block"></span>
+        <span class="w-2.5 h-2.5 rounded-sm rotate-45 bg-laguna-600 inline-block"></span>
+        <p class="text-xs text-cacao-800 font-medium ml-1">Glosario de Quechua Cusco-Collao • Recursos de aprendizaje libre</p>
+      </div>
+      <p class="text-xs text-cacao-700/70">La pronunciación es aproximada (lectura en español). Contrasta la ortografía con tu sílabo.</p>
     </div>
   </footer>
 
@@ -250,8 +592,8 @@ const catName = id => (categories.find(c => c.id === id) || {}).label || id;
 function renderCategoryFilters() {
   $('categoryFilters').innerHTML = categories.map(c => {
     const on = c.id === currentCategory;
-    return `<button data-cat="${c.id}" class="flex items-center space-x-2 px-4 py-2.5 rounded-xl font-medium text-xs sm:text-sm whitespace-nowrap transition-all duration-200 ${on ? 'bg-slate-900 text-white shadow-md ring-1 ring-slate-900' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'}">
-      <i class="${c.icon} ${on ? 'text-amber-400' : 'text-slate-400'}"></i><span>${c.label}</span></button>`;
+    return `<button data-cat="${c.id}" class="flex items-center space-x-2 px-4 py-2.5 rounded-xl font-medium text-xs sm:text-sm whitespace-nowrap transition-all duration-200 ${on ? 'bg-cacao-900 text-amber-300 shadow-md ring-1 ring-amberAndes-400/60' : 'bg-piedra text-cacao-800 hover:bg-canela-100/80 hover:text-cacao-950 border border-bordeTierra'}">
+      <i class="${c.icon} ${on ? 'text-amber-300' : 'text-canela-700'}"></i><span>${c.label}</span></button>`;
   }).join('');
 }
 function renderVocabulary() {
@@ -261,19 +603,27 @@ function renderVocabulary() {
   $('totalTermsCount').innerText = list.length;
   $('emptyState').classList.toggle('hidden', list.length > 0);
   $('vocabularyGrid').innerHTML = list.map(i => `
-    <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between group hover:border-quechua-200">
-      <div>
-        <div class="flex items-start justify-between gap-3 mb-3">
-          <span class="inline-block px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-600 group-hover:bg-quechua-50 group-hover:text-quechua-700 transition-colors">${catName(i.cat)}</span>
+    <div class="vocab-card andes-card-frame rounded-2xl p-5 flex flex-col justify-between group overflow-hidden">
+      <!-- Franja superior textil en tonos canela, grana, oro y laguna -->
+      <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-canela-700 via-quechua-600 via-amberAndes-500 to-laguna-600 opacity-85 group-hover:opacity-100 transition-opacity"></div>
+      <!-- Figura geométrica de rombo escalonado sutil en esquina inferior derecha -->
+      <svg class="w-12 h-12 text-canela-700/[0.08] group-hover:text-quechua-600/[0.14] transition-colors absolute -bottom-1 -right-1 pointer-events-none select-none" viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true">
+        <polygon points="24,3 45,24 24,45 3,24" stroke-width="2"/>
+        <polygon points="24,11 37,24 24,37 11,24" stroke-width="1.5"/>
+        <polygon points="24,18 30,24 24,30 18,24" fill="currentColor"/>
+      </svg>
+      <div class="relative z-10">
+        <div class="flex items-start justify-between gap-3 mb-3 pt-1">
+          <span class="inline-block px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-canela-100 text-cacao-900 border border-bordeTierra group-hover:bg-quechua-50 group-hover:text-quechua-700 group-hover:border-quechua-200 transition-colors">${catName(i.cat)}</span>
           <div class="flex items-center space-x-1">
-            <button data-act="speak" data-q="${i.q}" class="w-8 h-8 rounded-lg text-slate-400 hover:text-quechua-600 hover:bg-quechua-50 flex items-center justify-center" title="Escuchar pronunciación"><i class="fa-solid fa-volume-high text-xs"></i></button>
-            <button data-act="copy" data-q="${i.q}" data-es="${i.es}" class="w-8 h-8 rounded-lg text-slate-400 hover:text-amberAndes-600 hover:bg-amber-50 flex items-center justify-center" title="Copiar término"><i class="fa-regular fa-copy text-xs"></i></button>
+            <button data-act="speak" data-q="${i.q}" class="w-8 h-8 rounded-lg text-canela-700/75 hover:text-quechua-600 hover:bg-quechua-50 flex items-center justify-center transition-colors" title="Escuchar pronunciación"><i class="fa-solid fa-volume-high text-xs"></i></button>
+            <button data-act="copy" data-q="${i.q}" data-es="${i.es}" class="w-8 h-8 rounded-lg text-canela-700/75 hover:text-amberAndes-600 hover:bg-amber-50 flex items-center justify-center transition-colors" title="Copiar término"><i class="fa-regular fa-copy text-xs"></i></button>
           </div>
         </div>
-        <h3 class="font-display font-bold text-xl text-slate-900 group-hover:text-quechua-600 transition-colors">${i.q}</h3>
-        <p class="text-sm font-semibold text-slate-700 mt-1">${i.es}</p>
-        <div class="mt-3 flex items-center text-xs text-slate-500 font-mono bg-slate-50 px-2.5 py-1.5 rounded-md w-max max-w-full border border-slate-100"><i class="fa-solid fa-microphone text-[10px] text-slate-400 mr-2"></i><span>${i.ph}</span></div>
-        ${i.note ? `<p class="text-xs text-slate-500 mt-3 leading-relaxed border-t border-slate-100 pt-3"><strong class="text-slate-600 font-medium">Nota:</strong> ${i.note}</p>` : ''}
+        <h3 class="font-display font-bold text-xl text-cacao-950 group-hover:text-quechua-600 transition-colors">${i.q}</h3>
+        <p class="text-sm font-semibold text-cacao-800 mt-1">${i.es}</p>
+        <div class="mt-3 flex items-center text-xs text-cacao-800 font-mono bg-pergamino px-2.5 py-1.5 rounded-md w-max max-w-full border border-bordeTierra"><i class="fa-solid fa-microphone text-[10px] text-laguna-600 mr-2"></i><span>${i.ph}</span></div>
+        ${i.note ? `<p class="text-xs text-cacao-800/80 mt-3 leading-relaxed border-t border-bordeTierra/80 pt-3"><strong class="text-cacao-950 font-semibold">Nota:</strong> ${i.note}</p>` : ''}
       </div>
     </div>`).join('');
 }
@@ -356,7 +706,7 @@ const TABS = [
 function showTab(id) {
   TABS.forEach(t => $('tab-' + t.id).classList.toggle('hidden', t.id !== id));
   $('searchWrap').classList.toggle('hidden', id !== 'glosario');
-  $('tabBar').innerHTML = TABS.map(t => `<button data-tab="${t.id}" class="flex items-center space-x-2 px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-colors ${t.id === id ? 'bg-quechua-600 text-white shadow' : 'text-slate-600 hover:bg-slate-100'}"><i class="fa-solid ${t.icon}"></i><span>${t.label}</span></button>`).join('');
+  $('tabBar').innerHTML = TABS.map(t => `<button data-tab="${t.id}" class="flex items-center space-x-2 px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all duration-150 ${t.id === id ? 'bg-quechua-600 text-white shadow-sm' : 'text-cacao-800 hover:bg-canela-100/80 hover:text-cacao-950'}"><i class="fa-solid ${t.icon}"></i><span>${t.label}</span></button>`).join('');
 }
 
 /* ---------- Cuerpo humano ---------- */
@@ -374,14 +724,14 @@ function renderBody() {
   $('bodyDone').classList.toggle('hidden', !done);
   if (done) $('bodyDone').innerHTML = '<i class="fa-solid fa-trophy mr-2"></i>¡Completado! Lo lograste con ' + bErrors + (bErrors === 1 ? ' error.' : ' errores.');
   const left = bOrder.filter(q => !bMatched.has(q));
-  $('bodyChips').innerHTML = left.length ? left.map(q => `<button draggable="true" data-chip="${q}" class="px-4 py-2 rounded-xl font-display font-semibold border-2 cursor-grab select-none transition ${bSel === q ? 'bg-amberAndes-500 border-amberAndes-600 text-white scale-105' : 'bg-quechua-50 border-quechua-200 text-quechua-700 hover:bg-quechua-100'}">${q}</button>`).join('') : '<span class="text-sm text-slate-400">No quedan etiquetas.</span>';
+  $('bodyChips').innerHTML = left.length ? left.map(q => `<button draggable="true" data-chip="${q}" class="px-4 py-2 rounded-xl font-display font-semibold border-2 cursor-grab select-none transition-all duration-150 ${bSel === q ? 'bg-amberAndes-600 border-amberAndes-700 text-white scale-105 shadow-md' : 'bg-canela-50 border-canela-600/40 text-quechua-700 hover:bg-canela-100 hover:-translate-y-0.5'}">${q}</button>`).join('') : '<span class="text-sm text-cacao-700/70">No quedan etiquetas.</span>';
   $('bodyCards').innerHTML = BODY.map(b => {
     const ok = bMatched.has(b[0]);
-    return `<div data-card="${b[0]}" class="rounded-2xl border-2 p-4 text-center transition ${ok ? 'bg-emerald-50 border-emerald-400 cursor-pointer' : 'bg-white border-slate-200 border-dashed'}">
+    return `<div data-card="${b[0]}" class="andes-card-frame vocab-card rounded-2xl p-4 text-center transition-all duration-200 ${ok ? '!bg-pacha-50 !border-pacha-600 cursor-pointer' : 'border-dashed hover:border-canela-600'}">
       <div class="text-4xl mb-1">${b[2]}</div>
-      <div class="text-sm font-semibold text-slate-700">${b[1]}</div>
-      <div class="mt-2 h-9 flex items-center justify-center rounded-lg ${ok ? 'text-emerald-700 font-display font-bold text-lg' : 'bg-slate-100 text-slate-400 text-xs'}">${ok ? b[0] + ' <i class="fa-solid fa-volume-high text-xs ml-2"></i>' : 'Suelta aquí'}</div>
-      ${ok ? `<div class="text-[11px] font-mono text-slate-500 mt-1">${pron(b[0])}</div>` : ''}
+      <div class="text-sm font-semibold text-cacao-950">${b[1]}</div>
+      <div class="mt-2 h-9 flex items-center justify-center rounded-lg ${ok ? 'text-pacha-700 font-display font-bold text-lg' : 'bg-pergamino text-cacao-700/60 text-xs border border-bordeTierra/70'}">${ok ? b[0] + ' <i class="fa-solid fa-volume-high text-xs ml-2"></i>' : 'Suelta aquí'}</div>
+      ${ok ? `<div class="text-[11px] font-mono text-cacao-700/80 mt-1">${pron(b[0])}</div>` : ''}
     </div>`;
   }).join('');
 }
@@ -399,8 +749,8 @@ function flash(card, cls) {
 /* ---------- Constructor ---------- */
 const MODS = [['', 'Ninguna'], ['chu', '-chu ¿?'], ['mi', '-mi afirma'], ['neg', 'mana … -chu'], ['pas', '-pas también']];
 const bs = { v: 0, tense: 'pres', p: 0, chi: false, asp: false, mod: '' };
-const chipCls = on => `px-3 py-1.5 rounded-lg text-sm border transition ${on ? 'bg-quechua-600 text-white border-quechua-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'}`;
-const PCOL = ['text-quechua-500', 'text-amber-400', 'text-emerald-400', 'text-sky-400', 'text-violet-400'];
+const chipCls = on => `px-3 py-1.5 rounded-lg text-sm border transition-all duration-150 ${on ? 'bg-cacao-900 text-amber-300 border-cacao-900 shadow-sm font-medium' : 'bg-pergamino text-cacao-800 border-bordeTierra hover:bg-canela-100/80 hover:border-canela-600/60'}`;
+const PCOL = ['text-quechua-500', 'text-amber-300', 'text-emerald-400', 'text-sky-300', 'text-violet-300'];
 function renderBuilder() {
   $('bVerbs').innerHTML = VERBS.map((v, i) => `<button data-bv="${i}" class="${chipCls(bs.v === i)}">${v.q}</button>`).join('');
   $('bTense').innerHTML = Object.entries(TEN).map(([k, t]) => `<button data-bt="${k}" class="${chipCls(bs.tense === k)}">${t.label}</button>`).join('');
@@ -412,7 +762,7 @@ function renderBuilder() {
   let k = 0;
   $('bWord').innerHTML = r.parts.map(x => `<span class="${x.root ? 'text-white' : PCOL[k++ % PCOL.length]}">${x.t.replace(' ', '&nbsp;')}</span>`).join('');
   k = 0;
-  $('bParts').innerHTML = r.parts.map(x => `<span class="px-2.5 py-1 rounded-lg bg-white/10 text-xs ${x.root ? 'text-white' : PCOL[k++ % PCOL.length]}">${x.l}</span>`).join('');
+  $('bParts').innerHTML = r.parts.map(x => `<span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10 text-xs ${x.root ? 'text-white font-semibold' : PCOL[k++ % PCOL.length]}">${x.l}</span>`).join('');
   $('bEs').innerText = esText(v, o) + (bs.chi ? ' (hacer que otro lo haga)' : '');
   $('bNote').innerText = PR[bs.p].n ? PR[bs.p].q + ': ' + PR[bs.p].n : '';
   $('bPron').innerText = pron(r.word);
@@ -431,16 +781,16 @@ function renderConj() {
     const r = build(v, { tense, p: i, chi: false, asp: prog ? 'chka' : '', mod: '' });
     const suffix = r.word.slice(v.q.length - 1);
     const full = p.q + ' ' + r.word;
-    return `<div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between gap-3 hover:border-quechua-200 transition">
+    return `<div class="vocab-card andes-card-frame rounded-2xl p-4 flex items-center justify-between gap-3">
       <div class="min-w-0">
-        <div class="text-xs text-slate-400">${p.q}${p.n ? ' · ' + p.n : ''}</div>
-        <div class="font-display font-bold text-xl text-slate-900 break-words">${p.q} <span class="text-slate-900">${v.q.slice(0, -1)}</span><span class="text-quechua-600">${suffix}</span></div>
-        <div class="text-sm text-slate-600">${esText(v, { tense, p: i, asp: prog ? 'chka' : '', mod: '' })}</div>
-        <div class="text-[11px] font-mono text-slate-400 mt-0.5">${pron(r.word)}</div>
+        <div class="text-xs text-canela-700 font-semibold">${p.q}${p.n ? ' · ' + p.n : ''}</div>
+        <div class="font-display font-bold text-xl text-cacao-950 break-words">${p.q} <span class="text-cacao-950">${v.q.slice(0, -1)}</span><span class="text-quechua-600">${suffix}</span></div>
+        <div class="text-sm text-cacao-800">${esText(v, { tense, p: i, asp: prog ? 'chka' : '', mod: '' })}</div>
+        <div class="text-[11px] font-mono text-cacao-700/75 mt-0.5">${pron(r.word)}</div>
       </div>
       <div class="flex gap-1 shrink-0">
-        <button data-act="speak" data-q="${r.word}" class="w-9 h-9 rounded-lg text-slate-500 hover:text-quechua-600 hover:bg-quechua-50 flex items-center justify-center" title="Escuchar"><i class="fa-solid fa-volume-high"></i></button>
-        <button data-act="copy" data-q="${full}" data-es="" class="w-9 h-9 rounded-lg text-slate-500 hover:text-amberAndes-600 hover:bg-amber-50 flex items-center justify-center" title="Copiar"><i class="fa-regular fa-copy"></i></button>
+        <button data-act="speak" data-q="${r.word}" class="w-9 h-9 rounded-lg text-canela-700 hover:text-quechua-600 hover:bg-quechua-50 flex items-center justify-center transition-colors" title="Escuchar"><i class="fa-solid fa-volume-high"></i></button>
+        <button data-act="copy" data-q="${full}" data-es="" class="w-9 h-9 rounded-lg text-canela-700 hover:text-amberAndes-600 hover:bg-amber-50 flex items-center justify-center transition-colors" title="Copiar"><i class="fa-regular fa-copy"></i></button>
       </div>
     </div>`;
   }).join('');
@@ -461,7 +811,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('tabBar').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) showTab(b.dataset.tab); });
   $('categoryFilters').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (b) { currentCategory = b.dataset.cat; renderCategoryFilters(); renderVocabulary(); } });
 
-  // Botones de audio y copia (glosario y conjugación)
+  // Botones de audio y copia (glosario, conjugación y banner andino)
   document.body.addEventListener('click', e => {
     const b = e.target.closest('[data-act]'); if (!b) return;
     if (b.dataset.act === 'speak') speak(b.dataset.q);
